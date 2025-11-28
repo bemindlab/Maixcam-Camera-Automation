@@ -106,19 +106,42 @@ The application will:
 
 ## Configuration
 
-All settings are managed in `config/settings.py`. Edit this file to customize behavior.
+The application supports multiple configuration methods:
 
-### Camera Settings
+### Using Environment Variables (Recommended)
+
+1. Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Edit `.env` with your settings:
+   ```bash
+   CAMERA_WIDTH=640
+   CAMERA_HEIGHT=480
+   MODEL_PATH=/root/models/yolov5s.mud
+   CONFIDENCE_THRESHOLD=0.5
+   TARGET_CLASSES=person,car
+   ```
+
+3. Run the application (automatically loads `.env`):
+   ```bash
+   python main.py
+   ```
+
+See [Environment Configuration Guide](docs/ENVIRONMENT_CONFIGURATION.md) for detailed documentation.
+
+### Using settings.py
+
+Alternatively, edit `config/settings.py` directly:
 
 ```python
+# Camera Settings
 CAMERA_WIDTH = 640
 CAMERA_HEIGHT = 480
 CAMERA_FPS = 30
-```
 
-### Detection Settings
-
-```python
+# Detection Settings
 MODEL_PATH = "/root/models/yolov5s.mud"
 CONFIDENCE_THRESHOLD = 0.5
 TARGET_CLASSES = ["person", "car"]  # Empty list = detect all classes
