@@ -1,0 +1,38 @@
+{
+  "camera_width": 640,
+  "camera_height": 480,
+  "camera_fps": 30,
+  "display_enabled": true,
+  "show_fps": true,
+  "show_debug_info": true,
+  "model_path": "/root/models/yolov5s.mud",
+  "confidence_threshold": 0.5,
+  "nms_threshold": 0.45,
+  "max_detections": 20,
+  "target_classes": [],
+  "trigger_cooldown_ms": 1000,
+  "save_detections": false,
+  "save_path": "/root/captures",
+  "triggers": {
+    "person": {
+      "enabled": true,
+      "action": "notify",
+      "min_confidence": 0.6
+    },
+    "car": {
+      "enabled": true,
+      "action": "log",
+      "min_confidence": 0.5
+    },
+    "dog": {
+      "enabled": false,
+      "action": "save",
+      "min_confidence": 0.5
+    }
+  },
+  "gpio_pins": {
+    "led_status": 14,
+    "relay_1": 15,
+    "buzzer": 16
+  }
+}
